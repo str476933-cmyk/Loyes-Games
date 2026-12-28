@@ -1,0 +1,6 @@
+{
+  "name": "عالم الألعاب",
+  "description": "منصة ألعاب عربية شاملة تضم أكثر من 1000 لعبة وتحدي بدون نت في جميع التصنيفات، مع وضع اللعب لشخصين في نفس الهاتف ووضع اللعب أون لاين مع الأصدقاء.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

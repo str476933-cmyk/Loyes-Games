@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Cloud-synced player stats for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Cumulative score across games."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total games completed."
+        },
+        "onlineWins": {
+          "type": "integer",
+          "description": "Total online multiplayer wins."
+        },
+        "favoriteCount": {
+          "type": "integer",
+          "description": "Count of favorited games."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "totalScore",
+        "gamesPlayed",
+        "onlineWins",
+        "favoriteCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRecord": {
+      "title": "GameRecord",
+      "description": "Best score and star rating for a single game variant.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "gameId": {
+          "type": "string",
+          "description": "Unique identifier of the offline game variant."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest score achieved."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Star rating from 0 to 3."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "gameId",
+        "bestScore",
+        "stars",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OnlineRoom": {
+      "title": "OnlineRoom",
+      "description": "Real-time multiplayer match room between two friends.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "description": "Six-character room code matching document ID."
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["TIC_TAC_TOE", "CONNECT_FOUR", "REACTION_DUEL"],
+          "description": "Multiplayer game type."
+        },
+        "hostUid": {
+          "type": "string",
+          "description": "Auth UID of the room creator."
+        },
+        "hostName": {
+          "type": "string",
+          "description": "Display name of the host."
+        },
+        "guestUid": {
+          "type": "string",
+          "description": "Auth UID of the joining friend, empty while waiting."
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Display name of the guest."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Array of participant UIDs (size 1 while waiting, 2 while playing)."
+        },
+        "boardState": {
+          "type": "string",
+          "description": "Compact serialized board or duel state."
+        },
+        "turnUid": {
+          "type": "string",
+          "description": "Auth UID of player whose turn it is."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "finished"],
+          "description": "Current match status."
+        },
+        "winnerUid": {
+          "type": "string",
+          "description": "Winning UID, DRAW, or empty."
+        },
+        "hostReactionMs": {
+          "type": "integer",
+          "description": "Host reaction time in milliseconds for Reaction Duel."
+        },
+        "guestReactionMs": {
+          "type": "integer",
+          "description": "Guest reaction time in milliseconds for Reaction Duel."
+        },
+        "roundNumber": {
+          "type": "integer",
+          "description": "Rematch round counter starting at 1."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "roomCode",
+        "gameType",
+        "hostUid",
+        "hostName",
+        "guestUid",
+        "guestName",
+        "memberUids",
+        "boardState",
+        "turnUid",
+        "status",
+        "winnerUid",
+        "hostReactionMs",
+        "guestReactionMs",
+        "roundNumber",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile and aggregated statistics."
+    },
+    "/users/{userId}/records/{gameId}": {
+      "schema": { "$ref": "#/entities/GameRecord" },
+      "description": "Private best scores per offline game variant."
+    },
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/OnlineRoom" },
+      "description": "Two-player online match rooms shared strictly between host and guest."
+    }
+  }
+}
